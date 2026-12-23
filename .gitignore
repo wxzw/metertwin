@@ -1,0 +1,26 @@
+# Build outputs
+target/
+dist/
+dist-exe/
+node_modules/
+src-tauri/target/
+src-tauri/resources/
+core-engine/src/main/resources/static/
+
+# Runtime SQLite database & local private profiles
+data/*.db
+data/*.db-wal
+data/*.db-shm
+**/data/*.db
+**/data/*.db-wal
+**/data/*.db-shm
+local/
+profiles/
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

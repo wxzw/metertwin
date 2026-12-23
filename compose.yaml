@@ -1,0 +1,10 @@
+services:
+  metertwin:
+    build: .
+    container_name: metertwin
+    ports:
+      - "8090:8090"
+      - "4059:4059"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

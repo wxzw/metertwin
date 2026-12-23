@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MeterTwin",
+  "version": "0.1.0",
+  "identifier": "io.metertwin.desktop",
+  "build": {
+    "beforeDevCommand": "npm --prefix web-ui run dev",
+    "devUrl": "http://127.0.0.1:5175",
+    "beforeBuildCommand": "npm --prefix web-ui run build",
+    "frontendDist": "../web-ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MeterTwin — AMI Digital Twin Workbench",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": ["resources/jre/**/*", "resources/metertwin-core.jar"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM5RDBFQkIzNUJGMTg3ODkKUldTSmgvRmJzK3ZRT1hSWUZMR1Z1aElnUVU1VS9oc3NEL3FnQzIxVGhVR2FMbUx5ZTJhZzlIb1QK",
+      "endpoints": [
+        "https://github.com/wxzw/metertwin/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

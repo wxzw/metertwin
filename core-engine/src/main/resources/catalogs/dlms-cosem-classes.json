@@ -1,0 +1,154 @@
+{
+  "classes": [
+    {
+      "classId": 1, "name": "Data", "guruxClass": "GXDLMSData",
+      "descZh": "最基础的单值数据对象", "descEn": "Basic single-attribute data holder",
+      "attributes": [
+        { "index": 1, "name": "logical_name", "type": "octet-string", "access": "R" },
+        { "index": 2, "name": "value", "type": "CHOICE", "access": "R/W" }
+      ],
+      "methods": []
+    },
+    {
+      "classId": 3, "name": "Register", "guruxClass": "GXDLMSRegister",
+      "descZh": "带量纲比例系数 (Scaler & Unit) 的计量寄存器", "descEn": "Process value with scaler and engineering unit",
+      "attributes": [
+        { "index": 1, "name": "logical_name", "type": "octet-string", "access": "R" },
+        { "index": 2, "name": "value", "type": "CHOICE", "access": "R" },
+        { "index": 3, "name": "scaler_unit", "type": "structure{int8, enum}", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "reset", "descZh": "复位寄存器", "descEn": "Reset register value" }
+      ]
+    },
+    {
+      "classId": 4, "name": "ExtendedRegister", "guruxClass": "GXDLMSExtendedRegister",
+      "descZh": "含状态字与捕获时间戳的扩展寄存器（常用于最大需量）", "descEn": "Register with status and capture timestamp (Max Demand)",
+      "attributes": [
+        { "index": 1, "name": "logical_name", "type": "octet-string", "access": "R" },
+        { "index": 2, "name": "value", "type": "CHOICE", "access": "R" },
+        { "index": 3, "name": "scaler_unit", "type": "structure{int8, enum}", "access": "R" },
+        { "index": 4, "name": "status", "type": "CHOICE", "access": "R" },
+        { "index": 5, "name": "capture_time", "type": "octet-string(12)", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "reset", "descZh": "复位需量", "descEn": "Reset demand register" }
+      ]
+    },
+    {
+      "classId": 7, "name": "ProfileGeneric", "guruxClass": "GXDLMSProfileGeneric",
+      "descZh": "负荷曲线、冻结账单与事件日志本通用表格类", "descEn": "Generic historical buffer for load profiles, billing & event logs",
+      "attributes": [
+        { "index": 1, "name": "logical_name", "type": "octet-string", "access": "R" },
+        { "index": 2, "name": "buffer", "type": "array[structure]", "access": "R (Selective Access)" },
+        { "index": 3, "name": "capture_objects", "type": "array[capture_object_definition]", "access": "R/W" },
+        { "index": 4, "name": "capture_period", "type": "double-long-unsigned (s)", "access": "R/W" },
+        { "index": 7, "name": "entries_in_use", "type": "double-long-unsigned", "access": "R" },
+        { "index": 8, "name": "profile_entries", "type": "double-long-unsigned", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "reset", "descZh": "清空缓冲区", "descEn": "Clear buffer entries" },
+        { "index": 2, "name": "capture", "descZh": "立即触发一次捕获", "descEn": "Trigger immediate capture" }
+      ]
+    },
+    {
+      "classId": 8, "name": "Clock", "guruxClass": "GXDLMSClock",
+      "descZh": "电表实时时钟、时区与夏令时控制", "descEn": "Real-time meter clock, timezone and DST management",
+      "attributes": [
+        { "index": 1, "name": "logical_name", "type": "octet-string", "access": "R" },
+        { "index": 2, "name": "time", "type": "octet-string(12)", "access": "R/W" },
+        { "index": 3, "name": "time_zone", "type": "long", "access": "R/W" },
+        { "index": 4, "name": "status", "type": "unsigned", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "adjust_to_quarter", "descZh": "对时至最近刻钟", "descEn": "Adjust to nearest quarter" },
+        { "index": 6, "name": "shift_time", "descZh": "按秒偏移时钟", "descEn": "Shift clock by seconds" }
+      ]
+    },
+    {
+      "classId": 18, "name": "ImageTransfer", "guruxClass": "GXDLMSImageTransfer",
+      "descZh": "固件远程 OTA 分块传输、校验与激活状态机", "descEn": "Firmware OTA block transfer, verification & activation",
+      "attributes": [
+        { "index": 2, "name": "image_block_size", "type": "double-long-unsigned", "access": "R" },
+        { "index": 3, "name": "image_transferred_blocks_status", "type": "bit-string", "access": "R" },
+        { "index": 4, "name": "image_first_not_transferred_block_number", "type": "double-long-unsigned", "access": "R" },
+        { "index": 5, "name": "image_transfer_enabled", "type": "boolean", "access": "R/W" },
+        { "index": 6, "name": "image_transfer_status", "type": "enum (0..7)", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "image_transfer_initiate", "descZh": "初始化固件包大小与标识", "descEn": "Initiate image transfer" },
+        { "index": 2, "name": "image_block_transfer", "descZh": "分块写入固件数据", "descEn": "Transfer one firmware block" },
+        { "index": 3, "name": "image_verify", "descZh": "校验固件完整性", "descEn": "Verify image integrity" },
+        { "index": 4, "name": "image_activate", "descZh": "激活新固件版本", "descEn": "Activate verified firmware" }
+      ]
+    },
+    {
+      "classId": 64, "name": "SecuritySetup", "guruxClass": "GXDLMSSecuritySetup",
+      "descZh": "安全策略、密钥更新与 System Title 管理", "descEn": "Security policy, suite and key transport setup",
+      "attributes": [
+        { "index": 2, "name": "security_policy", "type": "unsigned", "access": "R/W" },
+        { "index": 3, "name": "security_suite", "type": "enum", "access": "R" },
+        { "index": 5, "name": "server_system_title", "type": "octet-string(8)", "access": "R" }
+      ],
+      "methods": [
+        { "index": 2, "name": "global_key_transfer", "descZh": "密钥轮换写入", "descEn": "Update global cipher/auth keys" }
+      ]
+    },
+    {
+      "classId": 70, "name": "DisconnectControl", "guruxClass": "GXDLMSDisconnectControl",
+      "descZh": "内置断路器远程拉闸与合闸控制对象", "descEn": "Remote contactor disconnect & reconnect control",
+      "attributes": [
+        { "index": 2, "name": "output_state", "type": "boolean", "access": "R" },
+        { "index": 3, "name": "control_state", "type": "enum (0=Disc, 1=Conn, 2=Ready)", "access": "R" },
+        { "index": 4, "name": "control_mode", "type": "enum", "access": "R/W" }
+      ],
+      "methods": [
+        { "index": 1, "name": "remote_disconnect", "descZh": "远程拉闸断电", "descEn": "Open internal contactor" },
+        { "index": 2, "name": "remote_reconnect", "descZh": "远程合闸复电", "descEn": "Close internal contactor" }
+      ]
+    },
+    {
+      "classId": 71, "name": "Limiter", "guruxClass": "GXDLMSLimiter",
+      "descZh": "超负荷功率限流与自动跳闸保护", "descEn": "Power demand threshold limiter & auto-trip",
+      "attributes": [
+        { "index": 2, "name": "monitored_value", "type": "value_definition", "access": "R/W" },
+        { "index": 4, "name": "threshold_normal", "type": "CHOICE", "access": "R/W" }
+      ],
+      "methods": []
+    },
+    {
+      "classId": 111, "name": "Account", "guruxClass": "GXDLMSAccount",
+      "descZh": "预付费余额账户与信用状态管理", "descEn": "Prepayment account balance & credit linkage",
+      "attributes": [
+        { "index": 2, "name": "account_mode_and_status", "type": "structure", "access": "R/W" },
+        { "index": 3, "name": "current_time_start", "type": "octet-string", "access": "R" }
+      ],
+      "methods": [
+        { "index": 1, "name": "activate_account", "descZh": "激活预付费账户", "descEn": "Activate account" }
+      ]
+    }
+  ],
+  "units": [
+    { "code": 27, "symbol": "W", "nameZh": "瓦特 (有功功率)", "nameEn": "Watt (Active Power)" },
+    { "code": 28, "symbol": "VA", "nameZh": "伏安 (视在功率)", "nameEn": "Volt-Ampere (Apparent Power)" },
+    { "code": 29, "symbol": "var", "nameZh": "乏 (无功功率)", "nameEn": "var (Reactive Power)" },
+    { "code": 30, "symbol": "Wh", "nameZh": "瓦时 (有功电能)", "nameEn": "Watt-hour (Active Energy)" },
+    { "code": 31, "symbol": "VAh", "nameZh": "伏安时 (视在电能)", "nameEn": "Volt-Ampere-hour" },
+    { "code": 32, "symbol": "varh", "nameZh": "乏时 (无功电能)", "nameEn": "var-hour (Reactive Energy)" },
+    { "code": 33, "symbol": "A", "nameZh": "安培 (电流)", "nameEn": "Ampere (Current)" },
+    { "code": 35, "symbol": "V", "nameZh": "伏特 (电压)", "nameEn": "Volt (Voltage)" },
+    { "code": 44, "symbol": "Hz", "nameZh": "赫兹 (频率)", "nameEn": "Hertz (Frequency)" }
+  ],
+  "dataTypes": [
+    { "tag": "0x01", "name": "array", "desc": "Fixed or variable element list" },
+    { "tag": "0x02", "name": "structure", "desc": "Ordered tuple of typed fields" },
+    { "tag": "0x03", "name": "boolean", "desc": "1-byte true/false" },
+    { "tag": "0x05", "name": "double_long", "desc": "Signed 32-bit integer (int32)" },
+    { "tag": "0x06", "name": "double_long_unsigned", "desc": "Unsigned 32-bit integer (uint32)" },
+    { "tag": "0x09", "name": "octet_string", "desc": "Raw byte sequence" },
+    { "tag": "0x0A", "name": "visible_string", "desc": "ASCII text string" },
+    { "tag": "0x11", "name": "unsigned", "desc": "Unsigned 8-bit integer (uint8)" },
+    { "tag": "0x12", "name": "long_unsigned", "desc": "Unsigned 16-bit integer (uint16)" },
+    { "tag": "0x16", "name": "enum", "desc": "8-bit enumeration code" }
+  ]
+}

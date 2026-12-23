@@ -1,0 +1,23 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8090}
+
+spring:
+  application:
+    name: metertwin-core
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+metertwin:
+  data-dir: ${METERTWIN_DATA_DIR:./data}
+  logs:
+    max-rows: ${METERTWIN_LOG_MAX_ROWS:100000}
+    flush-interval-ms: ${METERTWIN_LOG_FLUSH_MS:250}
+  sim:
+    flush-interval-ms: ${METERTWIN_SIM_FLUSH_MS:500}
+
+logging:
+  level:
+    root: INFO
+    io.metertwin.core: INFO

@@ -1,0 +1,89 @@
+name: MeterTwin CI & Desktop Release
+
+on:
+  push:
+    branches: [main, master]
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Test Core Engine
+        run: mvn test -f core-engine/pom.xml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build Web UI
+        working-directory: web-ui
+        run: npm ci && npm run build
+
+  release-windows:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Web UI & Core Engine JAR
+        shell: pwsh
+        run: |
+          Push-Location web-ui
+          npm ci
+          npm run build
+          Pop-Location
+          $staticDir = "core-engine/src/main/resources/static"
+          if (Test-Path $staticDir) { Remove-Item $staticDir -Recurse -Force }
+          New-Item -ItemType Directory -Path $staticDir | Out-Null
+          Copy-Item "web-ui/dist/*" $staticDir -Recurse -Force
+          mvn -f core-engine/pom.xml clean package -DskipTests
+
+      - name: Prepare Embedded JRE & JAR Resources
+        shell: pwsh
+        run: |
+          $resDir = "src-tauri/resources"
+          if (Test-Path $resDir) { Remove-Item $resDir -Recurse -Force }
+          New-Item -ItemType Directory -Path $resDir | Out-Null
+          Copy-Item "core-engine/target/metertwin-core.jar" "$resDir/metertwin-core.jar" -Force
+          jlink --add-modules java.base,java.logging,java.naming,java.desktop,java.management,java.security.jgss,java.instrument,java.sql,java.xml,jdk.unsupported `
+                --strip-debug --no-man-pages --no-header-files --compress=2 `
+                --output "$resDir/jre"
+
+      - name: Build & Publish Tauri Desktop Release (with Updater latest.json)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: src-tauri
+          tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.0' }}
+          releaseName: 'MeterTwin ${{ github.ref_type == "tag" && github.ref_name || "v0.1.0" }}'
+          releaseBody: 'See the assets below to download and install MeterTwin, or update automatically in-app.'
+          releaseDraft: false
+          prerelease: false

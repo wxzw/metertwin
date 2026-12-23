@@ -1,0 +1,40 @@
+[
+  {
+    "protocol": "DLMS_COSEM",
+    "code": "0.0.128.20.1.255",
+    "hexCode": "0000801401FF",
+    "standardCode": "0-0:128.20.1*255",
+    "nameZh": "厂商扩展 PLC 信噪比 (SNR)",
+    "nameEn": "Vendor PLC Signal-to-Noise Ratio",
+    "category": "instantaneous",
+    "classId": 3,
+    "className": "Register",
+    "defaultAttr": 2,
+    "dataType": "long_unsigned",
+    "scaler": -1,
+    "unitCode": 0,
+    "unitSymbol": "dB",
+    "defaultValue": "285",
+    "source": "VENDOR",
+    "vendorTag": "DEMO-VENDOR"
+  },
+  {
+    "protocol": "DLMS_COSEM",
+    "code": "1.0.128.8.0.255",
+    "hexCode": "0100800800FF",
+    "standardCode": "1-0:128.8.0*255",
+    "nameZh": "厂商自定义双向净电能",
+    "nameEn": "Vendor Net Bi-directional Energy",
+    "category": "energy",
+    "classId": 3,
+    "className": "Register",
+    "defaultAttr": 2,
+    "dataType": "double_long",
+    "scaler": -2,
+    "unitCode": 30,
+    "unitSymbol": "Wh",
+    "defaultValue": "42600",
+    "source": "VENDOR",
+    "vendorTag": "DEMO-VENDOR"
+  }
+]
