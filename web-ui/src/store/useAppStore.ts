@@ -309,7 +309,13 @@ export const useAppStore = create<AppState>((set, get) => ({
           set({ logs: [] });
         }
       },
-      (wsConnected) => set({ wsConnected })
+      (wsConnected) => {
+        const wasConnected = get().wsConnected;
+        set({ wsConnected });
+        if (wsConnected && !wasConnected) {
+          get().refreshAll();
+        }
+      }
     );
 
     const perfTimer = window.setInterval(() => {

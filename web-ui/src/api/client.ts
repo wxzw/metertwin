@@ -23,8 +23,35 @@ import type {
   WorkspaceProfileMeta,
 } from '../types';
 
+let cachedBaseUrl: string | null = null;
+let resolvingBasePromise: Promise<string> | null = null;
+
+function isTauriDesktop(): boolean {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+export async function getApiBaseUrl(): Promise<string> {
+  if (!isTauriDesktop()) return '';
+  if (cachedBaseUrl !== null) return cachedBaseUrl;
+  if (!resolvingBasePromise) {
+    resolvingBasePromise = import('@tauri-apps/api/core')
+      .then(({ invoke }) => invoke<number>('get_backend_port'))
+      .then((port) => {
+        cachedBaseUrl = `http://127.0.0.1:${port}`;
+        return cachedBaseUrl;
+      })
+      .catch(() => {
+        cachedBaseUrl = 'http://127.0.0.1:18090';
+        return cachedBaseUrl;
+      });
+  }
+  return resolvingBasePromise;
+}
+
 async function http<T = any>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const base = await getApiBaseUrl();
+  const fullUrl = url.startsWith('http') ? url : `${base}${url}`;
+  const res = await fetch(fullUrl, {
     headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) },
     ...init,
   });
@@ -324,10 +351,19 @@ export function createEventsSocket(
   let timer: number | undefined;
   let ws: WebSocket | null = null;
 
-  const connect = () => {
+  const connect = async () => {
     if (disposed) return;
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    ws = new WebSocket(`${proto}//${window.location.host}/ws/events`);
+    let wsUrl: string;
+    if (isTauriDesktop()) {
+      const base = await getApiBaseUrl();
+      const wsBase = base.replace(/^http/i, 'ws');
+      wsUrl = `${wsBase}/ws/events`;
+    } else {
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${proto}//${window.location.host}/ws/events`;
+    }
+    if (disposed) return;
+    ws = new WebSocket(wsUrl);
     ws.onopen = () => onStatus(true);
     ws.onmessage = (ev) => {
       try {
