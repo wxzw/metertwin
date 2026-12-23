@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bgC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A2420"/>
+      <stop offset="100%" stop-color="#113831"/>
+    </linearGradient>
+    <linearGradient id="rimC" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="mintC" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle Container -->
+  <rect x="44" y="44" width="936" height="936" rx="224" fill="url(#bgC)"/>
+  <rect x="46" y="46" width="932" height="932" rx="222" fill="none" stroke="url(#rimC)" stroke-width="4"/>
+
+  <!-- 270-Degree Smart Meter Gauge Track & Active Arc (cx=512, cy=524, R=292) -->
+  <path d="M 305.5 730.5 A 292 292 0 1 1 718.5 730.5"
+        fill="none" stroke="#E2F1EC" stroke-opacity="0.18" stroke-width="38" stroke-linecap="round"/>
+  <path d="M 305.5 730.5 A 292 292 0 1 1 764.9 378.0"
+        fill="none" stroke="url(#mintC)" stroke-width="38" stroke-linecap="round"/>
+
+  <!-- Precision Meter Calibration Dots (L1 / L2 / L3) -->
+  <circle cx="282" cy="524" r="10" fill="#F8FAFC" fill-opacity="0.45"/>
+  <circle cx="512" cy="294" r="10" fill="#F8FAFC" fill-opacity="0.65"/>
+  <circle cx="742" cy="524" r="10" fill="#F8FAFC" fill-opacity="0.45"/>
+
+  <!-- 180-Degree Rotationally Symmetric Twin Blades Forming a Crisp Lightning Bolt -->
+  <!-- Upper Blade: Physical Meter (Ivory White) -->
+  <polygon points="552,304 382,530 516,502"
+           fill="#F8FAFC" stroke="#F8FAFC" stroke-width="18" stroke-linejoin="round"/>
+  <!-- Lower Blade: Digital Twin (Natural Emerald, exact 180° rotation around 512,524) -->
+  <polygon points="472,744 642,518 508,546"
+           fill="url(#mintC)" stroke="#34D399" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Bottom Meter Pulse Beacon Dot -->
+  <circle cx="512" cy="790" r="16" fill="#34D399"/>
+</svg>

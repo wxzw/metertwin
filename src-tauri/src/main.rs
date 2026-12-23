@@ -133,8 +133,13 @@ fn main() {
             let menu = Menu::with_items(app, &[&show_item, &offline_item, &quit_item])?;
 
             let tray_child = child_arc.clone();
-            TrayIconBuilder::new()
-                .menu(&menu)
+            let mut tray_builder = TrayIconBuilder::new()
+                .tooltip("MeterTwin — AMI Digital Twin Workbench")
+                .menu(&menu);
+            if let Some(icon) = app.default_window_icon() {
+                tray_builder = tray_builder.icon(icon.clone());
+            }
+            tray_builder
                 .on_menu_event(move |app, event| match event.id.as_ref() {
                     "show" => {
                         if let Some(win) = app.get_webview_window("main") {

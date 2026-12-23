@@ -14,7 +14,6 @@ import {
   Sun,
   Wifi,
   WifiOff,
-  Zap,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getMessages } from '../../i18n';
@@ -116,20 +115,11 @@ export function TopNavbar() {
       {/* Left: Brand + 4 Lightweight Underline Nav Tabs */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div
-            style={{
-              width: 26,
-              height: 26,
-              borderRadius: 6,
-              background: 'var(--mt-accent)',
-              display: 'grid',
-              placeItems: 'center',
-              color: '#fff',
-              flexShrink: 0,
-            }}
-          >
-            <Zap size={14} strokeWidth={2.4} />
-          </div>
+          <img
+            src="/logo.svg"
+            alt="MeterTwin"
+            style={{ width: 27, height: 27, display: 'block', flexShrink: 0 }}
+          />
           <span style={{ fontWeight: 700, fontSize: 'var(--mt-fs-md)', letterSpacing: '-0.02em', color: 'var(--mt-text)' }}>
             MeterTwin
           </span>
