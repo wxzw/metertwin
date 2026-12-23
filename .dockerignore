@@ -1,0 +1,16 @@
+.git
+.github
+src-tauri
+docs
+scripts
+examples
+dist-exe
+docker-data
+data
+local
+profiles
+**/node_modules
+**/dist
+**/target
+**/data/*.db*
+*.log

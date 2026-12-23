@@ -17,6 +17,6 @@ FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 ENV SERVER_ADDRESS=0.0.0.0 SERVER_PORT=8090 METERTWIN_DATA_DIR=/app/data
 COPY --from=core-builder /app/core-engine/target/metertwin-core.jar /app/metertwin-core.jar
-EXPOSE 8090 4059
+EXPOSE 8090 4059 9060
 VOLUME ["/app/data"]
-ENTRYPOINT ["java", "-jar", "/app/metertwin-core.jar"]
+ENTRYPOINT ["java", "-Xms128m", "-Xmx512m", "-jar", "/app/metertwin-core.jar"]

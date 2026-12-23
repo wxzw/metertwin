@@ -5,6 +5,7 @@ services:
     ports:
       - "8090:8090"
       - "4059:4059"
+      - "9060:9060"
     volumes:
       - ./data:/app/data
     restart: unless-stopped
