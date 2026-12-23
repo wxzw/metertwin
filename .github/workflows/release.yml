@@ -83,7 +83,7 @@ jobs:
         with:
           projectPath: src-tauri
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.0' }}
-          releaseName: 'MeterTwin ${{ github.ref_type == "tag" && github.ref_name || "v0.1.0" }}'
+          releaseName: MeterTwin ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.0' }}
           releaseBody: 'See the assets below to download and install MeterTwin, or update automatically in-app.'
           releaseDraft: false
           prerelease: false
